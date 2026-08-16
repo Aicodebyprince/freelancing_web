@@ -1,0 +1,177 @@
+/* ============================================================
+   WebTurner AI — global overrides & additions
+   (base design comes from the original compiled Tailwind CSS)
+   ============================================================ */
+
+html { scroll-behavior: smooth; }
+
+/* ---------- Entrance animation (main content card) ---------- */
+@keyframes card-enter {
+  from { opacity: 0; transform: translateY(100px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.card-enter {
+  opacity: 0;
+  animation: card-enter .9s cubic-bezier(.22, 1, .36, 1) .1s forwards;
+}
+
+/* ---------- "Worked with" fade on scroll ---------- */
+@keyframes worked-fade {
+  from { opacity: 0; filter: blur(12px); }
+  to   { opacity: 1; filter: blur(0); }
+}
+.worked-fade { opacity: 0; }
+.worked-fade.in { animation: worked-fade .9s ease .1s forwards; }
+
+/* ---------- Section reveal on scroll ---------- */
+.reveal-up {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity .7s cubic-bezier(.22, 1, .36, 1), transform .7s cubic-bezier(.22, 1, .36, 1);
+}
+.reveal-up.in { opacity: 1; transform: translateY(0); }
+
+/* ---------- WebTurner AI section (Kree8-style light) ---------- */
+.wt-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+@media (max-width: 640px) { .wt-grid { grid-template-columns: repeat(2, 1fr); } }
+.wt-card {
+  background: #fff;
+  border-radius: 24px;
+  padding: 18px 16px;
+  box-shadow: 0px 1.67px 4.18px 0px #B5BBCB4F, 0px 17.57px 10.88px 0px #B5BCCB29, 0px 31.8px 12.55px 0px #B5BCCB0D, 0px 50.21px 14.23px 0px #B5C1CB03;
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.wt-card:hover { transform: translateY(-4px); }
+.wt-card .wt-ic { width: 44px; height: 44px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 20px; margin-bottom: 10px; }
+.wt-card h4 { color: #304F67; font-size: 15px; font-weight: 600; margin-bottom: 4px; letter-spacing: -.01em; }
+.wt-card p { color: #6E8495; font-size: 13px; line-height: 1.45; }
+.wt-card .wt-tag { display: inline-block; margin-top: 8px; font-size: 11px; font-weight: 700; color: #2bb8ac; }
+
+.wt-faq { border-top: 1px solid #D6DCE1; }
+.wt-faq details { border-bottom: 1px solid #D6DCE1; }
+.wt-faq summary {
+  cursor: pointer;
+  padding: 16px 4px;
+  color: #304F67;
+  font-size: 16px;
+  font-weight: 500;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+}
+.wt-faq summary::-webkit-details-marker { display: none; }
+.wt-faq summary::after { content: '+'; color: #A0AFBB; font-size: 20px; font-weight: 400; transition: transform .25s ease; }
+.wt-faq details[open] summary::after { transform: rotate(45deg); }
+.wt-faq details p { padding: 0 4px 18px; color: #6E8495; font-size: 14px; line-height: 1.6; }
+
+.wt-contact { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+@media (max-width: 640px) { .wt-contact { grid-template-columns: 1fr; } }
+.wt-contact a, .wt-contact div {
+  background: #fff;
+  border-radius: 20px;
+  padding: 16px 18px;
+  box-shadow: 0px 1.67px 4.18px 0px #B5BBCB4F, 0px 17.57px 10.88px 0px #B5BCCB29, 0px 31.8px 12.55px 0px #B5BCCB0D;
+  transition: transform .2s ease;
+}
+.wt-contact a:hover { transform: translateY(-3px); }
+.wt-contact b { display: block; color: #304F67; font-size: 14px; font-weight: 600; margin-bottom: 2px; }
+.wt-contact span { color: #6E8495; font-size: 13px; }
+
+.wt-cta { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+.wt-cta a {
+  display: inline-flex; align-items: center; gap: 8px;
+  border-radius: 50px; padding: 15px 24px; font-size: 15px; font-weight: 500;
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.wt-cta a:hover { transform: translateY(-2px); }
+.wt-cta .wt-primary { background: #14334D; color: #fff; box-shadow: 0px 1.67px 4.18px 0px #B5BBCB4F, 0px 17.57px 10.88px 0px #B5BCCB29, 0px 31.8px 12.55px 0px #B5BCCB0D; }
+.wt-cta .wt-wa { background: #fff; color: #14334D; border: 1px solid #D6DCE1; }
+.wt-brand-teal { color: #2bb8ac; }
+
+/* ---------- Playground ---------- */
+.glass-shadow-effect {
+  box-shadow: 0px 1.67px 4.18px 0px rgba(181, 186, 203, 0.31),
+    0px 17.57px 10.88px 0px rgba(181, 187, 203, 0.16),
+    0px 31.8px 12.55px 0px rgba(181, 187, 203, 0.05),
+    0px 50.21px 14.23px 0px rgba(181, 193, 203, 0.01),
+    inset 0px 7px 32px 0px rgb(255, 255, 255);
+}
+
+/* ---------- Font toolbar ---------- */
+.font-tool {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255, 255, 255, .75);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, .6);
+  border-radius: 14px;
+  padding: 6px 10px;
+  box-shadow: 0px 1.67px 4.18px 0px rgba(181, 186, 203, 0.31), 0px 17.57px 10.88px 0px rgba(181, 187, 203, 0.16), 0px 31.8px 12.55px 0px rgba(181, 187, 203, 0.05);
+}
+.font-tool button.t-btn {
+  height: 30px;
+  min-width: 30px;
+  border-radius: 9px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #456176;
+  font-size: 12px;
+  font-weight: 500;
+  position: relative;
+  padding: 0 8px;
+  transition: background .15s ease;
+}
+.font-tool button.t-btn:hover { background: rgba(48, 79, 103, .08); }
+.font-tool button.t-btn.on { background: #F0F2F5; box-shadow: inset 0 1px 2px rgba(181, 186, 203, .3); }
+.font-tool .t-dot { color: #45617666; font-size: 12px; flex-shrink: 0; }
+.font-tool .t-sizes { display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; }
+.font-tool .t-sizes::-webkit-scrollbar { display: none; }
+.font-tool .t-sizes button { min-width: 26px; padding: 0 5px; font-size: 11px; }
+.t-pop {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  background: #fff;
+  border: 1px solid #D6DCE1;
+  border-radius: 12px;
+  box-shadow: 0 20px 44px rgba(48, 79, 103, .18);
+  padding: 4px;
+  min-width: 130px;
+  z-index: 60;
+}
+.t-pop button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 8px 10px;
+  border: none;
+  background: transparent;
+  border-radius: 8px;
+  color: #456176;
+  font-size: 13px;
+  cursor: pointer;
+}
+.t-pop button:hover { background: #F0F2F5; color: #14334D; }
+
+/* ---------- Footer tweaks ---------- */
+html.js-hint .fade-in { animation: worked-fade .9s ease both; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .card-enter, .worked-fade.in, .reveal-up.in { animation: none !important; opacity: 1 !important; transform: none !important; transition: none !important; }
+  .wt-card, .wt-contact a { transition: none; }
+  .wt-card:hover, .wt-contact a:hover { transform: none; }
+  * { animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+}
